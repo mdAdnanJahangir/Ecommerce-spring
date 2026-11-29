@@ -1,10 +1,7 @@
 package com.example.FakeCommerce.schema;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Table;
-import jakarta.persistence.Id;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Column;
 
 import lombok.AllArgsConstructor;
@@ -20,11 +17,7 @@ import java.math.BigDecimal;
 @Builder
 @Entity
 @Table(name = "products")
-public class Product {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private  long id ;
+public class Product extends BaseEntity{
 
     @Column(nullable = false)
     private String title ;

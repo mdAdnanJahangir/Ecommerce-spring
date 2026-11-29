@@ -1,10 +1,8 @@
 package com.example.FakeCommerce.schema;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Table;
-import jakarta.persistence.Id;
-import jakarta.persistence.GenerationType;
+
 
 
 import lombok.AllArgsConstructor;
@@ -19,11 +17,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @Entity
 @Table(name="categories")
-public class Category {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private  long id ;
+public class Category extends BaseEntity {
 
     private String name;
 
