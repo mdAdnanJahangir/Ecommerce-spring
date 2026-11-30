@@ -1,8 +1,6 @@
 package com.example.FakeCommerce.schema;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
-import jakarta.persistence.Column;
+import jakarta.persistence.*;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -28,9 +26,11 @@ public class Product extends BaseEntity{
     @Column(nullable = false)
     private BigDecimal price ;
 
-    private String  image ;
+    @ManyToOne// many products can have one category
+    @JoinColumn(name="category_id",nullable = false)
+    private Category category;
 
-    private String category;
+    private String  image ;
 
    private String rating;
 
