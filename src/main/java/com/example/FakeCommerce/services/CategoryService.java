@@ -1,0 +1,30 @@
+package com.example.FakeCommerce.services;
+
+import com.example.FakeCommerce.dtos.CreateCategoryRequestDto;
+import com.example.FakeCommerce.repositories.CategoryRepository;
+import com.example.FakeCommerce.schema.Category;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+
+import java.util.List;
+
+
+@RequiredArgsConstructor
+@Service
+public class CategoryService {
+
+    private final CategoryRepository categoryRepository;
+
+    public Category createCategory(CreateCategoryRequestDto requestDto){
+        Category newCategory = Category.builder()
+                .name(requestDto.getName())
+                .build();
+        return categoryRepository.save(newCategory);
+
+    }
+
+
+
+}

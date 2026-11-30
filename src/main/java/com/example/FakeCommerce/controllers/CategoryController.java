@@ -1,0 +1,26 @@
+package com.example.FakeCommerce.controllers;
+
+
+import com.example.FakeCommerce.dtos.CreateCategoryRequestDto;
+import com.example.FakeCommerce.schema.Category;
+import com.example.FakeCommerce.services.CategoryService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RequiredArgsConstructor
+@RestController
+@RequestMapping("api/v1/categories")
+public class CategoryController{
+
+    private final CategoryService categoryService;
+
+    @PostMapping
+    public Category createCategory(@RequestBody CreateCategoryRequestDto requestDto){
+        return categoryService.createCategory(requestDto);
+    }
+
+
+
+}
