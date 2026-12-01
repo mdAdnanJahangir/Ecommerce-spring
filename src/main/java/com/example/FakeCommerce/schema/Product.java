@@ -26,7 +26,7 @@ public class Product extends BaseEntity{
     @Column(nullable = false)
     private BigDecimal price ;
 
-    @ManyToOne// many products can have one category
+    @ManyToOne(fetch = FetchType.LAZY)// many products can have one category
     @JoinColumn(name="category_id",nullable = false)
     private Category category;
 
