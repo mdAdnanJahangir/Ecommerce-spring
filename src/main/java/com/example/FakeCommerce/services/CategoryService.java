@@ -31,5 +31,12 @@ public class CategoryService {
     }
 
 
+    public Category getCategoryById( Long id){
+        return categoryRepository.findById(id)
+                .orElseThrow(()->new RuntimeException("Category not found"));
+
+    }
+
+
 
 }
