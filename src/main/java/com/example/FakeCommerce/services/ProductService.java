@@ -45,6 +45,20 @@ public class ProductService{
 
     }
 
+    public GetProductResponseDto getProductById(Long id){
+        return productRepository.findById(id)
+                .map(product -> GetProductResponseDto.builder()
+                        .id(product.getId())
+                        .title(product.getTitle())
+                        .description(product.getDescription())
+                        .price(product.getPrice())
+                        .image(product.getImage())
+                        .rating(product.getRating())
+                        .build())
+                .orElseThrow(()->new RuntimeException("product not found"));
+
+    }
+
 
 
     public Product createProduct(CreateProductRequestDto requestDto){
