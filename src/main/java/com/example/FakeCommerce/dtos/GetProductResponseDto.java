@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class CreateProductResponseDto {
+public class GetProductResponseDto {
 
     private Long id ;
 
