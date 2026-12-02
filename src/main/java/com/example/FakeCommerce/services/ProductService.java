@@ -1,5 +1,6 @@
 package com.example.FakeCommerce.services;
 
+import com.example.FakeCommerce.dtos.GetProductResponseDto;
 import com.example.FakeCommerce.schema.Category;
 import com.example.FakeCommerce.schema.Product;
 
@@ -12,6 +13,7 @@ import com.example.FakeCommerce.repositories.ProductRepository;
 import lombok.RequiredArgsConstructor;
 
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -22,8 +24,24 @@ public class ProductService{
     private final ProductRepository productRepository;
     private final CategoryService categoryService;
 
-    public List<Product> getAllProducts(){
-        return productRepository.findAll();
+    public List<GetProductResponseDto> getAllProducts(){
+        List<Product> products = productRepository.findAll();
+
+        List<GetProductResponseDto> responseDtos = new ArrayList<>();
+
+        for (Product product : products){
+           GetProductResponseDto responseDto = GetProductResponseDto.builder()
+                    .id(product.getId())
+                    .title(product.getTitle())
+                    .description(product.getDescription())
+                    .price(product.getPrice())
+                    .image(product.getImage())
+                    .rating(product.getRating())
+                    .build();
+           responseDtos.add(responseDto);
+
+        }
+        return responseDtos;
 
     }
 

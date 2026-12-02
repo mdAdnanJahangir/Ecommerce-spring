@@ -1,6 +1,7 @@
 package com.example.FakeCommerce.controllers;
 
 
+import com.example.FakeCommerce.dtos.GetProductResponseDto;
 import com.example.FakeCommerce.schema.Product;
 import com.example.FakeCommerce.services.ProductService;
 
@@ -21,7 +22,7 @@ public class ProductController {
 
 
     @GetMapping
-    public List<Product> getAllProducts(){
+    public List<GetProductResponseDto> getAllProducts(){
         return productService.getAllProducts();
     }
 
