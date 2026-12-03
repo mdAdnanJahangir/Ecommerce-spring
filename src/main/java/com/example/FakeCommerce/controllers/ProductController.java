@@ -2,6 +2,7 @@ package com.example.FakeCommerce.controllers;
 
 
 import com.example.FakeCommerce.dtos.GetProductResponseDto;
+import com.example.FakeCommerce.dtos.GetProductWithDetailsResponseDto;
 import com.example.FakeCommerce.schema.Product;
 import com.example.FakeCommerce.services.ProductService;
 
@@ -29,6 +30,11 @@ public class ProductController {
     @GetMapping("/{id}")
     public GetProductResponseDto getProductById(@PathVariable Long id){
         return productService.getProductById(id);
+    }
+
+    @GetMapping("/{id}/details")
+    public GetProductWithDetailsResponseDto getProductWithDetailsById(@PathVariable Long id){
+        return  productService.getProductWithDetailsById(id);
     }
 
 

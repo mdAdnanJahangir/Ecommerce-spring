@@ -16,6 +16,9 @@ public interface ProductRepository extends JpaRepository<Product,Long> {
     @Query(nativeQuery = true,value = "SELECT DISTINCT category FROM products")
     List<String> findAllCategories();
 
+    @Query(nativeQuery = true,
+            value = "SELECT p.*, c.name as category From products p INNER JOIN categories c on category_id = c.id where p.id=:id")
+    List<Product> findProductWithDetailsById(Long id);
 
 
 }

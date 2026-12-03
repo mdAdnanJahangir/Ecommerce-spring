@@ -1,6 +1,7 @@
 package com.example.FakeCommerce.services;
 
 import com.example.FakeCommerce.dtos.GetProductResponseDto;
+import com.example.FakeCommerce.dtos.GetProductWithDetailsResponseDto;
 import com.example.FakeCommerce.schema.Category;
 import com.example.FakeCommerce.schema.Product;
 
@@ -43,6 +44,20 @@ public class ProductService{
         }
         return responseDtos;
 
+    }
+
+    public GetProductWithDetailsResponseDto getProductWithDetailsById(Long id ){
+         Product product = productRepository.findProductWithDetailsById(id).get(0);
+
+                 return GetProductWithDetailsResponseDto.builder()
+                         .id(product.getId())
+                         .title(product.getTitle())
+                         .description(product.getDescription())
+                         .price(product.getPrice())
+                         .category(product.getCategory().getName())
+                         .image(product.getImage())
+                         .rating(product.getRating())
+                         .build();
     }
 
     public GetProductResponseDto getProductById(Long id){
